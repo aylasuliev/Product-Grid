@@ -1,0 +1,118 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #cfbca4;
+  margin: 0;
+  padding: 30px;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 40px;
+  color: #352f23;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Product grid layout */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* Product card styling */
+.product {
+  background: #32251b;
+  border: 2px solid #d8cbb5;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1; /* makes it a perfect square */
+  overflow: hidden;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* ensures full image is visible without cropping */
+  transition: transform 0.3s ease;
+  background-color: transparent; /* keep transparency! */
+}
+
+.product:hover img {
+  transform: scale(1.03);
+}
+
+.info {
+  padding: 15px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.info h2 {
+  font-size: 1rem;
+  margin: 8px 0 4px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info h2 a {
+  color: #dbd8d3;
+  text-decoration: none;
+}
+
+.info h2 a:hover {
+  text-decoration: underline;
+}
+
+.price {
+  font-weight: bold;
+  color: #dad1bf;
+  margin-bottom: 8px;
+}
+
+.desc {
+  font-size: 0.9rem;
+  color: #ffffff;
+  min-height: 40px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 50px;
+  color: #352f23;
+  font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1000px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
